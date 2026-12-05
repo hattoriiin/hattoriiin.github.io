@@ -97,8 +97,8 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: -80px;
-      height: 280px;
+      bottom: -200px;
+      height: 400px;
       z-index: 50;
       pointer-events: none;
       overflow: hidden;
@@ -107,7 +107,7 @@
     .movie-fixed::after {
       content: "";
       display: block;
-      height: 80px;
+      height: 200px;
       background: #ffffff;
     }
 
@@ -118,8 +118,8 @@
       object-fit: cover;
       object-position: 50% 0%;
       display: block;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 17%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 17%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 14%, rgba(0, 0, 0, 0.55) 24%, rgba(0, 0, 0, 0.85) 33%, #000 42%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 14%, rgba(0, 0, 0, 0.55) 24%, rgba(0, 0, 0, 0.85) 33%, #000 42%);
     }
 
     @media (min-width: 768px) {
@@ -128,13 +128,15 @@
       }
 
       .movie-fixed {
-        height: 320px;
+        height: 440px;
       }
 
       .movie-fixed img,
       .movie-fixed video {
         height: 282px;
         object-position: 50% 66%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 17%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 17%);
       }
     }
 
