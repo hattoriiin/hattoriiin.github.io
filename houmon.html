@@ -140,6 +140,24 @@
       }
     }
 
+    @media (orientation: landscape) and (max-height: 500px) {
+      body {
+        padding-bottom: 194px;
+      }
+
+      .movie-fixed {
+        height: 370px;
+      }
+
+      .movie-fixed img,
+      .movie-fixed video {
+        height: 300px;
+        object-position: 50% 95%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 12%, rgba(0, 0, 0, 0.6) 22%, rgba(0, 0, 0, 0.88) 34%, #000 46%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 12%, rgba(0, 0, 0, 0.6) 22%, rgba(0, 0, 0, 0.88) 34%, #000 46%);
+      }
+    }
+
     /* === アコーディオン（トップページのカードと同系） === */
     .acc {
       position: relative;
