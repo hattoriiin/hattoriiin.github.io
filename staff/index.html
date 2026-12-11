@@ -240,6 +240,7 @@ function fitSheets(){
   });
 }
 window.addEventListener('resize', fitSheets);
+window.addEventListener('orientationchange', function(){ setTimeout(fitSheets, 60); });
 function showView(id){
   currentView = id;
   var ip = document.getElementById('identity-panel'); if (ip) ip.style.display = 'none';
@@ -247,6 +248,8 @@ function showView(id){
   document.querySelectorAll('.view').forEach(function(v){ v.style.display = 'none'; });
   document.getElementById(id).style.display = 'block';
   window.scrollTo(0,0);
+  requestAnimationFrame(fitSheets);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheets);
 }
 function backMenu(){
   document.querySelectorAll('.view').forEach(function(v){ v.style.display = 'none'; });
