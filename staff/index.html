@@ -207,7 +207,30 @@ table.shukkin td.sat { color: #20548c; }
 .kyushin .k-foot { text-align: right; font-size: 19px; letter-spacing: .12em; margin-top: 10px; }
 .kyushin .k-sat { color: #1d5fa8; }
 .kyushin .k-sun { color: #d32f2f; }
-@media print { .sheet.kyushin { width: 920px; max-width: none; padding: 36px 44px 24px; border: none; } }
+@media print {
+.sheet.kyushin { width: 100%; max-width: none; border: none; padding: 7.56mm 9.24mm 5.04mm; box-sizing: border-box; }
+.kyushin .k-band { text-align: center; font-weight: 700; margin: 0 0 2.94mm; line-height: 1.35; white-space: nowrap; }
+.kyushin .k-band .k-hl { padding: 0.63mm 2.1mm; }
+.kyushin .k-band-close { font-size: 7.56mm; }
+.kyushin .k-band-close .k-hl { background: #f0c4ae; }
+.kyushin .k-band-am { font-size: 6.51mm; }
+.kyushin .k-band-am .k-hl { background: #b7cfdf; }
+.kyushin .k-band-am .k-tail { font-size: 5.25mm; font-weight: 400; }
+.kyushin .k-note { text-align: center; color: #c0392b; font-size: 4.2mm; font-weight: 700; text-decoration: underline; margin: 0.42mm 0 1.26mm; white-space: nowrap; }
+.kyushin .k-sub { text-align: center; font-size: 3.99mm; margin: 0 0 2.94mm; white-space: nowrap; }
+.kyushin table.k-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.kyushin table.k-table td { border: 1.6px solid #555; text-align: center; padding: 1.26mm 0.42mm; font-size: 4.62mm; line-height: 1.3; }
+.kyushin table.k-table td.k-wd { font-size: 4.41mm; }
+.kyushin table.k-table td.k-st { height: 41.16mm; vertical-align: middle; font-weight: 700; padding: 0 0.42mm; }
+.kyushin table.k-table td.k-normal { background: #c4dcee; font-size: 6.51mm; line-height: 1.45; white-space: nowrap; }
+.kyushin table.k-table td.k-closed { background: #f0c4ae; font-size: 9.66mm; line-height: 1.35; }
+.kyushin table.k-table td.k-am { background: #b7cfdf; font-size: 3.78mm; line-height: 1.3; white-space: nowrap; }
+.kyushin table.k-table td.k-am .k-pm { background: #f0c4ae; margin: 1.68mm -0.42mm 0; padding: 1.68mm 0 2.1mm; font-size: 5.04mm; line-height: 1.3; }
+.kyushin .k-foot { text-align: right; font-size: 3.99mm; letter-spacing: .12em; margin-top: 2.1mm; }
+.kyushin .k-sat { color: #1d5fa8; }
+.kyushin .k-sun { color: #d32f2f; }
+}
+
 
 /* サイン欄（氏名の後ろ・手書き用） */
 .sign-space { display: inline-block; width: 5.5em; height: 1.05em; border-bottom: 1.2px solid #222; margin-left: 1.2em; flex: none; }
@@ -392,7 +415,7 @@ function injectKyushin(){
   if (f) { f.addEventListener('input', syncK2); f.addEventListener('change', syncK2); }
   syncK2();
 }
-var KYUSHIN_HTML = "<div class=\"view\" id=\"v-kyushin\" style=\"display:none;\">\n  <div class=\"card\">\n    <h1 class=\"app-title\">休診案内</h1>\n    <p class=\"note\">上が仕上がりのイメージです。下の入力窓に日にちを入れると、そのまま反映されます。患者さんにお渡しする紙は「印刷」または「PDFにする」で作れます（A4横）。</p>\n  </div>\n  <div class=\"sheet-prev\"><div class=\"sheet kyushin\" id=\"k2-sheet\">\n    <div class=\"k-title\" id=\"o-k2-title\">年末年始の休診のご案内</div>\n    <div class=\"k-band k-band-close\" id=\"o-k2-close\"></div>\n    <div class=\"k-band k-band-am\" id=\"o-k2-am\"></div>\n    <div class=\"k-note\" id=\"o-k2-note\"></div>\n    <div class=\"k-sub\">ご迷惑をおかけしますが、よろしくお願い致します。</div>\n    <table class=\"k-table\" id=\"o-k2-table\"></table>\n    <div class=\"k-foot\">医療法人　誠彰会　服部医院</div>\n  </div></div>\n  <div class=\"card\">\n    <form id=\"k2-form\">\n      <p class=\"f-group\">案内の種類</p>\n      <label for=\"k2-kind\">タイトル</label>\n      <select id=\"k2-kind\">\n        <option value=\"年末年始の休診のご案内\">年末年始の休診のご案内</option>\n        <option value=\"夏季休診のご案内\">夏季休診のご案内</option>\n        <option value=\"休診のご案内\">休診のご案内</option>\n      </select>\n      <p class=\"f-group\">休診期間</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-close-from\">休診のはじめ</label><input type=\"date\" id=\"k2-close-from\" value=\"2026-12-29\"></div>\n        <div><label for=\"k2-close-to\">休診のおわり</label><input type=\"date\" id=\"k2-close-to\" value=\"2027-01-03\"></div>\n      </div>\n      <p class=\"f-group\">午前診療のみの日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-am-on\" checked>午前診療のみの日がある</label>\n      <div class=\"f-row\">\n        <div><label for=\"k2-am-from\">はじめ</label><input type=\"date\" id=\"k2-am-from\" value=\"2027-01-04\"></div>\n        <div><label for=\"k2-am-to\">おわり</label><input type=\"date\" id=\"k2-am-to\" value=\"2027-01-05\"></div>\n      </div>\n      <p class=\"f-group\">通常診療の再開</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-resume\">再開する日</label><input type=\"date\" id=\"k2-resume\" value=\"2027-01-06\"></div>\n        <div><label for=\"k2-note\">再開の注記</label><input type=\"text\" id=\"k2-note\" value=\"水曜午前は休診\"></div>\n      </div>\n      <p class=\"f-group\">表に入れる日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-show-before\" checked>休診の前日（通常診療）も表に入れる</label>\n      <div class=\"btn-row\">\n        <button class=\"btn\" type=\"button\" onclick=\"printForm('A4L')\">印刷</button>\n        <button class=\"btn\" type=\"button\" onclick=\"makePDF('A4L')\">PDFにする</button>\n        <button class=\"btn sub\" type=\"button\" onclick=\"backMenu()\">← 一覧へ戻る</button>\n      </div>\n    </form>\n  </div>\n</div>";
+var KYUSHIN_HTML = "<div class=\"view\" id=\"v-kyushin\" style=\"display:none;\">\n  <div class=\"card\">\n    <h1 class=\"app-title\">休診案内</h1>\n    <p class=\"note\">上が仕上がりのイメージです。下の入力窓に日にちを入れると、そのまま反映されます。患者さんにお渡しする紙は「印刷」または「PDFにする」で作れます（A5横）。</p>\n  </div>\n  <div class=\"sheet-prev\"><div class=\"sheet kyushin\" id=\"k2-sheet\">\n    <div class=\"k-title\" id=\"o-k2-title\">年末年始の休診のご案内</div>\n    <div class=\"k-band k-band-close\" id=\"o-k2-close\"></div>\n    <div class=\"k-band k-band-am\" id=\"o-k2-am\"></div>\n    <div class=\"k-note\" id=\"o-k2-note\"></div>\n    <div class=\"k-sub\">ご迷惑をおかけしますが、よろしくお願い致します。</div>\n    <table class=\"k-table\" id=\"o-k2-table\"></table>\n    <div class=\"k-foot\">医療法人　誠彰会　服部医院</div>\n  </div></div>\n  <div class=\"card\">\n    <form id=\"k2-form\">\n      <p class=\"f-group\">案内の種類</p>\n      <label for=\"k2-kind\">タイトル</label>\n      <select id=\"k2-kind\">\n        <option value=\"年末年始の休診のご案内\">年末年始の休診のご案内</option>\n        <option value=\"夏季休診のご案内\">夏季休診のご案内</option>\n        <option value=\"休診のご案内\">休診のご案内</option>\n      </select>\n      <p class=\"f-group\">休診期間</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-close-from\">休診のはじめ</label><input type=\"date\" id=\"k2-close-from\" value=\"2026-12-29\"></div>\n        <div><label for=\"k2-close-to\">休診のおわり</label><input type=\"date\" id=\"k2-close-to\" value=\"2027-01-03\"></div>\n      </div>\n      <p class=\"f-group\">午前診療のみの日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-am-on\" checked>午前診療のみの日がある</label>\n      <div class=\"f-row\">\n        <div><label for=\"k2-am-from\">はじめ</label><input type=\"date\" id=\"k2-am-from\" value=\"2027-01-04\"></div>\n        <div><label for=\"k2-am-to\">おわり</label><input type=\"date\" id=\"k2-am-to\" value=\"2027-01-05\"></div>\n      </div>\n      <p class=\"f-group\">通常診療の再開</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-resume\">再開する日</label><input type=\"date\" id=\"k2-resume\" value=\"2027-01-06\"></div>\n        <div><label for=\"k2-note\">再開の注記</label><input type=\"text\" id=\"k2-note\" value=\"水曜午前は休診\"></div>\n      </div>\n      <p class=\"f-group\">表に入れる日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-show-before\" checked>休診の前日（通常診療）も表に入れる</label>\n      <div class=\"btn-row\">\n        <button class=\"btn\" type=\"button\" onclick=\"printForm('A5L')\">印刷</button>\n        <button class=\"btn\" type=\"button\" onclick=\"makePDF('A5L')\">PDFにする</button>\n        <button class=\"btn sub\" type=\"button\" onclick=\"backMenu()\">← 一覧へ戻る</button>\n      </div>\n    </form>\n  </div>\n</div>";
 var currentView = 'v-shukkin';
 function fitName(id, val){
   var el = $(id); if (!el) return;
@@ -406,6 +429,7 @@ function updCnt(ta, cnt){
   el.className = 'cnt' + (L > 69 ? ' over' : '');
 }
 function makeSheetClone(){
+  if (currentView === 'v-kyushin' && typeof syncK2 === 'function') syncK2();
   var sec = document.getElementById(currentView);
   var sheet = sec ? sec.querySelector('.sheet') : null;
   if (!sheet) return null;
