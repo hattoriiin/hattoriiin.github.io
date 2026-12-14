@@ -184,6 +184,31 @@ table.shukkin td.sat { color: #20548c; }
   .lines i { height: 30px; }
 }
 
+/* 休診案内（院内掲示に合わせた形） */
+.sheet.kyushin { width: 920px; max-width: 920px; border: 1px solid #ccc; padding: 36px 44px 24px; box-sizing: border-box; }
+.kyushin .k-title { text-align: center; font-size: 42px; font-weight: 700; letter-spacing: .02em; margin: 0 0 20px; color: #222; white-space: nowrap; }
+.kyushin .k-band { text-align: center; font-weight: 700; margin: 0 0 14px; line-height: 1.35; white-space: nowrap; }
+.kyushin .k-band .k-hl { padding: 3px 10px; }
+.kyushin .k-band-close { font-size: 36px; }
+.kyushin .k-band-close .k-hl { background: #f0c4ae; }
+.kyushin .k-band-am { font-size: 31px; }
+.kyushin .k-band-am .k-hl { background: #b7cfdf; }
+.kyushin .k-band-am .k-tail { font-size: 25px; font-weight: 400; }
+.kyushin .k-note { text-align: center; color: #c0392b; font-size: 20px; font-weight: 700; text-decoration: underline; margin: 2px 0 6px; white-space: nowrap; }
+.kyushin .k-sub { text-align: center; font-size: 19px; margin: 0 0 14px; white-space: nowrap; }
+.kyushin table.k-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.kyushin table.k-table td { border: 1.6px solid #555; text-align: center; padding: 6px 2px; font-size: 22px; line-height: 1.3; }
+.kyushin table.k-table td.k-wd { font-size: 21px; }
+.kyushin table.k-table td.k-st { height: 196px; vertical-align: middle; font-weight: 700; padding: 0 2px; }
+.kyushin table.k-table td.k-normal { background: #c4dcee; font-size: 31px; line-height: 1.45; white-space: nowrap; }
+.kyushin table.k-table td.k-closed { background: #f0c4ae; font-size: 46px; line-height: 1.35; }
+.kyushin table.k-table td.k-am { background: #b7cfdf; font-size: 18px; line-height: 1.3; white-space: nowrap; }
+.kyushin table.k-table td.k-am .k-pm { background: #f0c4ae; margin: 8px -2px 0; padding: 8px 0 10px; font-size: 24px; line-height: 1.3; }
+.kyushin .k-foot { text-align: right; font-size: 19px; letter-spacing: .12em; margin-top: 10px; }
+.kyushin .k-sat { color: #1d5fa8; }
+.kyushin .k-sun { color: #d32f2f; }
+@media print { .sheet.kyushin { width: 920px; max-width: none; padding: 36px 44px 24px; border: none; } }
+
 /* サイン欄（氏名の後ろ・手書き用） */
 .sign-space { display: inline-block; width: 5.5em; height: 1.05em; border-bottom: 1.2px solid #222; margin-left: 1.2em; flex: none; }
 </style>
@@ -191,7 +216,7 @@ table.shukkin td.sat { color: #20548c; }
 <body>
 <div class="card" id="gate-head">
   <h1 class="app-title">職員専用ページ</h1>
-  <p class="note">このページは服部医院の職員専用です。出勤簿・残業届・休暇届の入力と印刷ができます。一度開くと、この端末では次回から入力なしで表示されます。</p>
+  <p class="note">このページは服部医院の職員専用です。出勤簿・残業届・休暇届・休診案内の入力と印刷ができます。一度開くと、この端末では次回から入力なしで表示されます。</p>
   <div id="lock-box">
     <form id="lock-form">
       <label for="lock-input">パスワード</label>
@@ -294,6 +319,80 @@ function syncK(){
   ['r1','r2','r3'].forEach(function(r){ setText('o-k-' + r, $('k-' + r).checked ? '☑' : '□'); });
   setText('o-k-detail', $('k-detail').value);
 }
+function k2Date(val){ if(!val) return null; var p=val.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function k2Reiwa(d){ return 'R' + (d.getFullYear() - 2018) + '.' + (d.getMonth()+1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+function k2Short(d){ return (d.getMonth()+1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+function k2Add(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()+n); return x; }
+function syncK2(){
+  var title = $('k2-kind').value;
+  var icon = (title.indexOf('年末年始') === 0) ? '🎍 ' : '';
+  var iconR = (title.indexOf('年末年始') === 0) ? ' 🎍' : '';
+  setText('o-k2-title', icon + title + iconR);
+  var cf = k2Date($('k2-close-from').value), ct = k2Date($('k2-close-to').value);
+  var amOn = $('k2-am-on').checked;
+  var af = k2Date($('k2-am-from').value), at = k2Date($('k2-am-to').value);
+  var resume = k2Date($('k2-resume').value);
+  var note = $('k2-note').value.trim();
+  $('o-k2-close').innerHTML = (cf && ct) ? '<span class="k-hl">' + k2Reiwa(cf) + '〜' + k2Reiwa(ct) + 'を休診</span>' : '';
+  var amEl = $('o-k2-am');
+  if (amOn && af && at) {
+    amEl.style.display = '';
+    var same = (af.getTime() === at.getTime());
+    amEl.innerHTML = '<span class="k-hl">' + (same ? k2Reiwa(af) : k2Reiwa(af) + '、' + (at.getMonth()+1) + '/' + at.getDate() + '(' + WD[at.getDay()] + ')') + 'を午前診療のみ</span><span class="k-tail">とさせて頂きます。</span>';
+  } else { amEl.style.display = 'none'; }
+  var noteEl = $('o-k2-note');
+  if (resume) {
+    noteEl.style.display = '';
+    setText('o-k2-note', '※' + k2Reiwa(resume) + '〜通常診療' + (note ? '(' + note + ')' : '') + 'になります。');
+  } else { noteEl.style.display = 'none'; }
+  // 表
+  var tbl = $('o-k2-table'); tbl.innerHTML = '';
+  if (!cf || !ct) return;
+  var start = $('k2-show-before').checked ? k2Add(cf, -1) : cf;
+  var end = (amOn && at) ? at : ct;
+  var days = [];
+  for (var d = start; d <= end && days.length < 14; d = k2Add(d, 1)) days.push(new Date(d));
+  function row(cells){ var tr = document.createElement('tr'); cells.forEach(function(c){ var td = document.createElement('td'); td.className = c[1] || ''; td.innerHTML = c[0]; tr.appendChild(td); }); tbl.appendChild(tr); }
+  row(days.map(function(d){
+    var w = d.getDay();
+    var cls = ((d.getMonth() === 0 && d.getDate() === 1) || w === 0) ? 'k-sun' : w === 6 ? 'k-sat' : '';
+    return [(d.getMonth()+1) + '/' + d.getDate(), cls];
+  }));
+  row(days.map(function(d){
+    var w = d.getDay();
+    var lab = WD[w] + ((d.getMonth() === 0 && d.getDate() === 1) ? '(元旦)' : '');
+    return [lab, 'k-wd' + (((d.getMonth() === 0 && d.getDate() === 1) || w === 0) ? ' k-sun' : w === 6 ? ' k-sat' : '')];
+  }));
+  row(days.map(function(d){
+    if (d >= cf && d <= ct) return ['休<br>診', 'k-st k-closed'];
+    if (amOn && af && at && d >= af && d <= at) return ['午前診療<br>9:00<br>〜<br>12:00<div class="k-pm">午後<br>休診</div>', 'k-st k-am'];
+    return ['通常<br>診療', 'k-st k-normal'];
+  }));
+  fitSheets();
+}
+
+
+function injectKyushin(){
+  if (document.getElementById('v-kyushin')) return;
+  var menu = document.getElementById('menuCard');
+  if (menu) {
+    var btn = document.createElement('button');
+    btn.className = 'menu-btn';
+    btn.textContent = '休診案内（患者さんへの紙）';
+    btn.onclick = function(){ showView('v-kyushin'); };
+    menu.appendChild(btn);
+  }
+  var wrap = document.createElement('div');
+  wrap.innerHTML = KYUSHIN_HTML;
+  var view = wrap.firstElementChild;
+  var root = document.getElementById('print-root');
+  if (root && root.parentNode) root.parentNode.insertBefore(view, root);
+  else document.getElementById('unlocked').appendChild(view);
+  var f = document.getElementById('k2-form');
+  if (f) { f.addEventListener('input', syncK2); f.addEventListener('change', syncK2); }
+  syncK2();
+}
+var KYUSHIN_HTML = "<div class=\"view\" id=\"v-kyushin\" style=\"display:none;\">\n  <div class=\"card\">\n    <h1 class=\"app-title\">休診案内</h1>\n    <p class=\"note\">上が仕上がりのイメージです。下の入力窓に日にちを入れると、そのまま反映されます。患者さんにお渡しする紙は「印刷」または「PDFにする」で作れます（A4横）。</p>\n  </div>\n  <div class=\"sheet-prev\"><div class=\"sheet kyushin\" id=\"k2-sheet\">\n    <div class=\"k-title\" id=\"o-k2-title\">年末年始の休診のご案内</div>\n    <div class=\"k-band k-band-close\" id=\"o-k2-close\"></div>\n    <div class=\"k-band k-band-am\" id=\"o-k2-am\"></div>\n    <div class=\"k-note\" id=\"o-k2-note\"></div>\n    <div class=\"k-sub\">ご迷惑をおかけしますが、よろしくお願い致します。</div>\n    <table class=\"k-table\" id=\"o-k2-table\"></table>\n    <div class=\"k-foot\">医療法人　誠彰会　服部医院</div>\n  </div></div>\n  <div class=\"card\">\n    <form id=\"k2-form\">\n      <p class=\"f-group\">案内の種類</p>\n      <label for=\"k2-kind\">タイトル</label>\n      <select id=\"k2-kind\">\n        <option value=\"年末年始の休診のご案内\">年末年始の休診のご案内</option>\n        <option value=\"夏季休診のご案内\">夏季休診のご案内</option>\n        <option value=\"休診のご案内\">休診のご案内</option>\n      </select>\n      <p class=\"f-group\">休診期間</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-close-from\">休診のはじめ</label><input type=\"date\" id=\"k2-close-from\" value=\"2026-12-29\"></div>\n        <div><label for=\"k2-close-to\">休診のおわり</label><input type=\"date\" id=\"k2-close-to\" value=\"2027-01-03\"></div>\n      </div>\n      <p class=\"f-group\">午前診療のみの日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-am-on\" checked>午前診療のみの日がある</label>\n      <div class=\"f-row\">\n        <div><label for=\"k2-am-from\">はじめ</label><input type=\"date\" id=\"k2-am-from\" value=\"2027-01-04\"></div>\n        <div><label for=\"k2-am-to\">おわり</label><input type=\"date\" id=\"k2-am-to\" value=\"2027-01-05\"></div>\n      </div>\n      <p class=\"f-group\">通常診療の再開</p>\n      <div class=\"f-row\">\n        <div><label for=\"k2-resume\">再開する日</label><input type=\"date\" id=\"k2-resume\" value=\"2027-01-06\"></div>\n        <div><label for=\"k2-note\">再開の注記</label><input type=\"text\" id=\"k2-note\" value=\"水曜午前は休診\"></div>\n      </div>\n      <p class=\"f-group\">表に入れる日</p>\n      <label class=\"check-line\"><input type=\"checkbox\" id=\"k2-show-before\" checked>休診の前日（通常診療）も表に入れる</label>\n      <div class=\"btn-row\">\n        <button class=\"btn\" type=\"button\" onclick=\"printForm('A4L')\">印刷</button>\n        <button class=\"btn\" type=\"button\" onclick=\"makePDF('A4L')\">PDFにする</button>\n        <button class=\"btn sub\" type=\"button\" onclick=\"backMenu()\">← 一覧へ戻る</button>\n      </div>\n    </form>\n  </div>\n</div>";
 var currentView = 'v-shukkin';
 function fitName(id, val){
   var el = $(id); if (!el) return;
@@ -328,7 +427,7 @@ function printForm(size){
   } catch (e) {}
   var s = document.getElementById('page-rule');
   if(!s){ s = document.createElement('style'); s.id = 'page-rule'; document.head.appendChild(s); }
-  s.textContent = '@page { size: ' + (size === 'A5L' ? 'A5 landscape' : size + ' portrait') + '; margin: ' + (size === 'A4' ? '6mm' : '3mm') + '; }';
+  s.textContent = '@page { size: ' + (size === 'A5L' ? 'A5 landscape' : size === 'A4L' ? 'A4 landscape' : size + ' portrait') + '; margin: ' + (size === 'A4' ? '6mm' : '3mm') + '; }';
   window.print();
 }
 function loadLib(src){
@@ -360,19 +459,19 @@ function makePDF(size){
     }
     stage = document.createElement('div');
     stage.id = 'pdf-stage';
-    clone.style.width = (clone.classList.contains('a5l') ? 920 : 880) + 'px';
+    clone.style.width = (clone.classList.contains('a5l') || clone.classList.contains('kyushin') ? 920 : 880) + 'px';
     stage.appendChild(clone);
     document.body.appendChild(stage);
     return html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', logging: false }).then(function(canvas){
       var isA5 = (size === 'A5L');
-      var doc = new window.jspdf.jsPDF({ orientation: isA5 ? 'landscape' : 'portrait', unit: 'mm', format: isA5 ? 'a5' : 'a4' });
+      var doc = new window.jspdf.jsPDF({ orientation: (isA5 || size === 'A4L') ? 'landscape' : 'portrait', unit: 'mm', format: isA5 ? 'a5' : 'a4' });
       var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
       var margin = isA5 ? 5 : 8;
       var aw = pw - margin * 2, ah = ph - margin * 2;
       var iw = aw, ih = aw * canvas.height / canvas.width;
       if (ih > ah) { ih = ah; iw = ah * canvas.width / canvas.height; }
       doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (pw - iw) / 2, (ph - ih) / 2, iw, ih);
-      var name = (currentView === 'v-zangyo') ? '残業届.pdf' : (currentView === 'v-kyuka') ? '休暇届.pdf' : '出勤簿.pdf';
+      var name = (currentView === 'v-zangyo') ? '残業届.pdf' : (currentView === 'v-kyuka') ? '休暇届.pdf' : (currentView === 'v-kyushin') ? '休診案内.pdf' : '出勤簿.pdf';
       doc.save(name);
     });
   }).catch(function(){
@@ -431,7 +530,7 @@ function initApp(){
     function fromB64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
     function toB64(buf) { var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
     function decryptWith(key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(P.iv) }, key, fromB64(P.ct)).then(function (pt) { return new TextDecoder().decode(pt); }); }
-    function show(html) { container.innerHTML = html; box.style.display = "none"; document.getElementById("gate-head").style.display = "none"; initApp(); applyName(); refreshIdentityPanel(); var ip = document.getElementById("identity-panel"); if (ip) ip.style.display = "block"; }
+    function show(html) { container.innerHTML = html; try { injectKyushin(); } catch (e) {} box.style.display = "none"; document.getElementById("gate-head").style.display = "none"; initApp(); applyName(); refreshIdentityPanel(); var ip = document.getElementById("identity-panel"); if (ip) ip.style.display = "block"; }
     function remember(key) { return crypto.subtle.exportKey("raw", key).then(function (raw) { try { localStorage.setItem(STORE, toB64(raw)); } catch (e) {} }).catch(function () {}); }
     var NAME_STORE = "hattori-staff-name";
     var PARTS_STORE = "hattori-staff-name-parts";
