@@ -520,5 +520,17 @@
     })();
   </script>
 
+<script>
+    // 動画は自動再生のまま、タブが見えていない間だけ止めて負担を減らす
+    (function () {
+      var v = document.querySelector('.movie-fixed video');
+      if (!v) return;
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { v.pause(); }
+        else { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      });
+      window.addEventListener('pagehide', function () { v.pause(); });
+    })();
+  </script>
 </body>
 </html>
