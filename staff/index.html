@@ -427,11 +427,30 @@ function injectKyushin(){
   categorizeMenu();
   injectStaffNotices();
 }
-var STAFF_NOTICES = [
-  { date: '2026.12.20', title: 'テスト（院長）', body: '第二弾のテストです' },
-  { date: '2026.12.19', title: '職員向けのお知らせ（院長）', body: 'テストです。これは、テスト。' }
-];
+var STAFF_NOTICES = [];
+var STAFF_ENC = {"privIv":"8CrrqqwwqGp2k2fx","privCt":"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","wrapped":"ggcsXux1nfkvYYZr4U1w4Y6CoJvrv5ox4WTqDdA/EsUWfSYCEj19Sa7+HBvEjCM52hn3utGYLpi8i1oOujdNNeH3NrNIBirMJdoZMCbG1NlGNGCV7sEuOsHt3H1V73cEfZgQfXdtkgdm1RjC3oGOjYlijUfgs6fi5DnHOREQXEhTf8EN0iUCNAd55M/S26qKe/ziQ4nNjAATRH0s8GgF1VlrvNamPDdK/j1eH2RXyvAzte6qs1lBkQbyhhDkHPg6pEYvmVeN88JkbNfgQ8dGlB56bcVBAkIVNazftOVjaUMVvw9ORhhrrS6GTLfCYxZEbIgLUIXQ+aSLDZeu7mH12Q==","iv":"XW6HeFt0uiBT+fD9","ct":"hrswA7ovmJqM3POnHgWB8xwN/V/p/JfCmaK5uGWSiFWYfInjPwB4lMHRs4S7OsajmF7xUTGO6NM15RxqZiSL0KPgnqr3ImkyHzuLrgFjC+eF+lOA1OrTqKaIVej1UuKvYsATjjPDWk25Pw4uKihOngNF4vzMT2JviMPPJQIxnJck1e4hLqiKidoOPI3+HKBWHJB9xumQDHeKANJOM23XdzADjY3M/pYc0wIide02aBKUzYyqBK7qH5KhAnJUrloBY4Z9jZisbSfpD+j8TD1oQH0W9bTvsSbqFkrV80Cv54z4dJWI5VeRIs0nHNezkzFx0Qwk8lOesGAMMSem7iVUOdiNVJu2kmXHdybtKf/E3UYsI3j29ikfcVgNwO6HfxhbPkQXI4Ztjnf/t6PjCR6AsxGqVQ=="};
+var STAFF_DECRYPTED = false;
+
+function b64ToBytes(s){ var b=atob(s), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+async function decryptStaffNotices(){
+  try {
+    var saved = localStorage.getItem('hattori-staff-key');
+    if (!saved) return;
+    var key = await crypto.subtle.importKey('raw', b64ToBytes(saved), 'AES-GCM', false, ['decrypt']);
+    var privJson = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64ToBytes(STAFF_ENC.privIv)}, key, b64ToBytes(STAFF_ENC.privCt));
+    var priv = await crypto.subtle.importKey('jwk', JSON.parse(new TextDecoder().decode(privJson)), {name:'RSA-OAEP', hash:'SHA-256'}, false, ['decrypt']);
+    var aesRaw = await crypto.subtle.decrypt({name:'RSA-OAEP'}, priv, b64ToBytes(STAFF_ENC.wrapped));
+    var aes = await crypto.subtle.importKey('raw', aesRaw, 'AES-GCM', false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64ToBytes(STAFF_ENC.iv)}, aes, b64ToBytes(STAFF_ENC.ct));
+    var data = JSON.parse(new TextDecoder().decode(plain));
+    STAFF_NOTICES = data.notices || [];
+    window.__snEndpoint = data.endpoint;
+    window.__snCode = data.code;
+  } catch(e) {}
+  STAFF_DECRYPTED = true;
+}
 function injectStaffNotices(){
+  if (!STAFF_DECRYPTED) { decryptStaffNotices().then(function(){ injectStaffNotices(); }); return; }
   var menu = document.getElementById('menuCard');
   if (!menu || document.getElementById('staff-notices')) return;
   var box = document.createElement('div');
@@ -481,10 +500,10 @@ function injectStaffNotices(){
     if (!title || !body) { msg.style.display='block'; msg.textContent='見出しと本文を入れてください。'; return; }
     var btn = document.getElementById('sn-send');
     btn.disabled = true; btn.textContent = '送信中…';
-    fetch('https://formspree.io/f/xwlbnzzg', {
+    fetch(window.__snEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: '職員お知らせ：' + title, name: name, title: title, body: body, code: '956e7e9a' })
+      body: JSON.stringify({ _subject: '職員お知らせ：' + title, name: name, title: title, body: body, code: window.__snCode })
     }).then(function(r){
       msg.style.display='block';
       if (r.ok) {
