@@ -363,7 +363,7 @@ function syncK2(){
   }
   var resume = k2Date($('k2-resume').value);
   var note = $('k2-note').value.trim();
-  $('o-k2-close').innerHTML = (cf && ct) ? '<span class="k-hl">' + k2Reiwa(cf) + '〜' + k2Reiwa(ct) + 'を休診</span>' : '';
+  $('o-k2-close').innerHTML = (cf && ct) ? '<span class="k-hl">' + (cf.getTime() === ct.getTime() ? k2Reiwa(cf) : k2Reiwa(cf) + '〜' + k2Reiwa(ct)) + 'を休診</span>' : '';
   var amEl = $('o-k2-am');
   if (amOn && af && at) {
     amEl.style.display = '';
