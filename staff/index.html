@@ -355,6 +355,12 @@ function syncK2(){
   var cf = k2Date($('k2-close-from').value), ct = k2Date($('k2-close-to').value);
   var amOn = $('k2-am-on').checked;
   var af = k2Date($('k2-am-from').value), at = k2Date($('k2-am-to').value);
+  // 再開日が休診期間より前（古い初期値のまま）なら、終わりの翌日に自動で合わせる
+  if (ct) {
+    var endD = (amOn && at && at > ct) ? at : ct;
+    var rEl = $('k2-resume'); var rD = k2Date(rEl.value);
+    if (!rD || rD <= endD) { var nd = k2Add(endD, 1); rEl.value = nd.getFullYear() + '-' + ('0'+(nd.getMonth()+1)).slice(-2) + '-' + ('0'+nd.getDate()).slice(-2); }
+  }
   var resume = k2Date($('k2-resume').value);
   var note = $('k2-note').value.trim();
   $('o-k2-close').innerHTML = (cf && ct) ? '<span class="k-hl">' + k2Reiwa(cf) + '〜' + k2Reiwa(ct) + 'を休診</span>' : '';
