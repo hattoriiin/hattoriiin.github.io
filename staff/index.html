@@ -459,7 +459,44 @@ function injectStaffNotices(){
     }
     box.appendChild(item);
   });
+  var form = document.createElement('div');
+  form.style.cssText = 'margin-top:14px;';
+  form.innerHTML = '<p class="f-group" style="margin:0 0 8px 0;">お知らせを書く</p>'
+    + '<label for="sn-name">名前</label><input id="sn-name" type="text" placeholder="例：服部">'
+    + '<label for="sn-title">見出し</label><input id="sn-title" type="text" placeholder="例：年末年始の勤務について">'
+    + '<label for="sn-body">本文</label><textarea id="sn-body" rows="4" placeholder="お知らせの内容を書いてください" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #b9d2cc;border-radius:10px;font-family:inherit;line-height:1.8;"></textarea>'
+    + '<p class="note">書いて「送る」を押すと医院に届き、確認のうえお知らせ欄に載ります。患者さんの名前などは書かないでください。</p>'
+    + '<button class="btn" type="button" id="sn-send">送る</button>'
+    + '<p class="note" id="sn-msg" style="display:none;"></p>';
+  box.appendChild(form);
   menu.insertBefore(box, menu.firstChild);
+  document.getElementById('sn-send').onclick = function(){
+    var name = document.getElementById('sn-name').value.trim();
+    var title = document.getElementById('sn-title').value.trim();
+    var body = document.getElementById('sn-body').value.trim();
+    var msg = document.getElementById('sn-msg');
+    if (!title || !body) { msg.style.display='block'; msg.textContent='見出しと本文を入れてください。'; return; }
+    var btn = document.getElementById('sn-send');
+    btn.disabled = true; btn.textContent = '送信中…';
+    fetch('https://formspree.io/f/xwlbnzzg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: '職員お知らせ：' + title, name: name, title: title, body: body, code: '956e7e9a' })
+    }).then(function(r){
+      msg.style.display='block';
+      if (r.ok) {
+        msg.textContent = '送りました。確認のうえ、お知らせ欄に載ります。';
+        document.getElementById('sn-title').value=''; document.getElementById('sn-body').value='';
+      } else {
+        msg.textContent = '送れませんでした。時間をおいて、もう一度お試しください。';
+      }
+      btn.disabled=false; btn.textContent='送る';
+    }).catch(function(){
+      msg.style.display='block';
+      msg.textContent = '送れませんでした。通信を確認して、もう一度お試しください。';
+      btn.disabled=false; btn.textContent='送る';
+    });
+  };
 }
 function categorizeMenu(){
   var menu = document.getElementById('menuCard');
