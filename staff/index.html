@@ -425,6 +425,41 @@ function injectKyushin(){
   if (f) { f.addEventListener('input', syncK2); f.addEventListener('change', syncK2); }
   syncK2();
   categorizeMenu();
+  injectStaffNotices();
+}
+var STAFF_NOTICES = [];
+function injectStaffNotices(){
+  var menu = document.getElementById('menuCard');
+  if (!menu || document.getElementById('staff-notices')) return;
+  var box = document.createElement('div');
+  box.id = 'staff-notices';
+  var h = document.createElement('p');
+  h.className = 'f-group';
+  h.textContent = 'お知らせ';
+  h.style.margin = '0 0 8px 0';
+  box.appendChild(h);
+  if (!STAFF_NOTICES.length) {
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = '現在、お知らせはありません。';
+    box.appendChild(p);
+  }
+  STAFF_NOTICES.forEach(function(n){
+    var item = document.createElement('div');
+    item.style.cssText = 'background:rgba(255,255,255,.75);border:1px solid rgba(110,170,160,.3);border-radius:12px;padding:12px 14px;margin:0 0 10px 0;';
+    var head = document.createElement('div');
+    head.style.cssText = 'font-weight:700;color:#20384d;';
+    head.textContent = (n.date ? n.date + '　' : '') + (n.title || '');
+    item.appendChild(head);
+    if (n.body) {
+      var body = document.createElement('div');
+      body.style.cssText = 'margin-top:6px;line-height:1.8;white-space:pre-wrap;';
+      body.textContent = n.body;
+      item.appendChild(body);
+    }
+    box.appendChild(item);
+  });
+  menu.insertBefore(box, menu.firstChild);
 }
 function categorizeMenu(){
   var menu = document.getElementById('menuCard');
