@@ -429,8 +429,8 @@ function categorizeMenu(){
   var menu = document.getElementById('menuCard');
   if (!menu || menu.querySelector('.menu-cat')) return;
   var cats = [
-    ['勤怠・届出', ['出勤簿','残業届','休暇届']],
-    ['患者さんへの案内', ['休診案内']],
+    ['勤怠・届出（名前・年月を入れて作成）', ['出勤簿','残業届','休暇届']],
+    ['患者さんへの案内（日にちを入れて作成）', ['休診案内']],
     ['報告', ['インシデント','アクシデント','オカレンス']],
     ['規程・資料', ['就業規則','規程','資料']]
   ];
@@ -446,7 +446,7 @@ function categorizeMenu(){
     h.textContent = cat[0];
     h.style.margin = '18px 0 8px 0';
     menu.appendChild(h);
-    matched.forEach(function(b){ used.push(b); menu.appendChild(b); });
+    matched.forEach(function(b){ used.push(b); b.textContent = b.textContent.replace(/（[^）]*）\s*$/, ''); menu.appendChild(b); });
   });
   btns.forEach(function(b){ if (used.indexOf(b) < 0) menu.appendChild(b); });
 }
