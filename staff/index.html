@@ -427,7 +427,9 @@ function injectKyushin(){
   categorizeMenu();
   injectStaffNotices();
 }
-var STAFF_NOTICES = [];
+var STAFF_NOTICES = [
+  { date: '2026.12.19', title: '職員向けのお知らせ（院長）', body: 'テストです。これは、テスト。' }
+];
 function injectStaffNotices(){
   var menu = document.getElementById('menuCard');
   if (!menu || document.getElementById('staff-notices')) return;
