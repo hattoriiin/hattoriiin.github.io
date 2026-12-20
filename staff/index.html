@@ -497,7 +497,7 @@ function injectStaffNotices(){
     + '<label for="sn-name">名前</label><input id="sn-name" type="text" placeholder="例：服部">'
     + '<label for="sn-title">見出し</label><input id="sn-title" type="text" placeholder="例：年末年始の勤務について">'
     + '<label for="sn-body">本文</label><textarea id="sn-body" rows="4" placeholder="お知らせの内容を書いてください" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #b9d2cc;border-radius:10px;font-family:inherit;line-height:1.8;"></textarea>'
-    + '<p class="note">書いて「送る」を押すと医院に届き、確認のうえお知らせ欄に載ります。患者さんの名前などは書かないでください。</p>'
+    + '<p class="note">書いて「送る」を押すと、10分くらいでお知らせ欄にそのまま載ります。患者さんの名前など、外に出てはいけない内容は書かないでください。</p>'
     + '<button class="btn" type="button" id="sn-send">送る</button>'
     + '<p class="note" id="sn-msg" style="display:none;"></p>';
   box.appendChild(form);
@@ -528,7 +528,7 @@ function injectStaffNotices(){
     }).then(function(r){
       msg.style.display='block';
       if (r.ok) {
-        msg.textContent = '送りました。確認のうえ、お知らせ欄に載ります。';
+        msg.textContent = '送りました。10分くらいでお知らせ欄に載ります。';
         document.getElementById('sn-title').value=''; document.getElementById('sn-body').value='';
       } else {
         msg.textContent = '送れませんでした。時間をおいて、もう一度お試しください。';
