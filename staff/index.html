@@ -450,7 +450,7 @@ async function decryptStaffNotices(){
   STAFF_DECRYPTED = true;
 }
 function injectStaffNotices(){
-  if (!STAFF_DECRYPTED) { decryptStaffNotices().then(function(){ injectStaffNotices(); }); return; }
+  if (!STAFF_DECRYPTED) { decryptStaffNotices().then(function(){ injectStaffNotices(); portalize(); }); return; }
   var menu = document.getElementById('menuCard');
   if (!menu || document.getElementById('staff-notices')) return;
   var box = document.createElement('div');
@@ -541,6 +541,49 @@ function injectStaffNotices(){
       btn.disabled=false; btn.textContent='送る';
     });
   };
+}
+
+function portalize(){
+  var menu = document.getElementById('menuCard');
+  if (!menu || document.getElementById('staff-portal')) return;
+  var sections = [];
+  var notices = document.getElementById('staff-notices');
+  if (notices) sections.push({label:'お知らせ', sub:'職員みんなへの共有・書き込み', els:[notices], wide:true});
+  menu.querySelectorAll('.menu-cat').forEach(function(h){
+    var els=[h], el=h.nextElementSibling;
+    while (el && !el.classList.contains('menu-cat')) { els.push(el); el=el.nextElementSibling; }
+    var label=h.textContent.replace(/（.*）$/,'');
+    var sub=h.textContent.match(/（(.*)）$/) ? h.textContent.match(/（(.*)）$/)[1] : '';
+    sections.push({label:label, sub:sub, els:els});
+  });
+  if (!sections.length) return;
+  var portal=document.createElement('div');
+  portal.id='staff-portal';
+  portal.innerHTML='<p class="f-group" style="margin:0 0 12px 0;">職員専用ポータル</p>';
+  var grid=document.createElement('div');
+  grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:12px;';
+  var back=document.createElement('button');
+  back.className='btn sub'; back.type='button'; back.textContent='← ポータルへ戻る';
+  back.style.cssText='display:none;margin:0 0 16px 0;';
+  function showSection(idx){
+    portal.style.display = idx===null ? 'block' : 'none';
+    back.style.display = idx===null ? 'none' : 'block';
+    sections.forEach(function(sec,i){ sec.els.forEach(function(el){ el.style.display = (i===idx) ? '' : 'none'; }); });
+    window.scrollTo(0,0);
+  }
+  back.onclick=function(){ showSection(null); };
+  sections.forEach(function(sec,i){
+    var tile=document.createElement('button');
+    tile.type='button';
+    tile.style.cssText='background:#fff;border:1px solid rgba(110,170,160,.45);border-radius:18px;padding:22px 10px;text-align:center;font-size:18px;font-weight:700;color:#20384d;font-family:inherit;cursor:pointer;' + (sec.wide ? 'grid-column:1/-1;' : '');
+    tile.innerHTML=sec.label + (sec.sub ? '<span style="display:block;margin-top:8px;font-size:13px;font-weight:400;color:#4a6579;line-height:1.6;">'+sec.sub+'</span>' : '');
+    tile.onclick=function(){ showSection(i); };
+    grid.appendChild(tile);
+  });
+  portal.appendChild(grid);
+  menu.insertBefore(back, menu.firstChild);
+  menu.insertBefore(portal, menu.firstChild);
+  showSection(null);
 }
 function categorizeMenu(){
   var menu = document.getElementById('menuCard');
