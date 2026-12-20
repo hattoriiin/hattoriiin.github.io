@@ -475,7 +475,7 @@ function injectStaffNotices(){
     if (!author && m) { titleText = m[1]; author = m[2]; }
     var head = document.createElement('div');
     head.style.cssText = 'font-weight:700;color:#20384d;';
-    head.textContent = (n.date ? n.date + '　' : '') + titleText;
+    head.textContent = titleText;
     item.appendChild(head);
     if (n.body) {
       var body = document.createElement('div');
@@ -483,10 +483,10 @@ function injectStaffNotices(){
       body.textContent = n.body;
       item.appendChild(body);
     }
-    if (author) {
+    if (author || n.date) {
       var foot = document.createElement('div');
       foot.style.cssText = 'margin-top:6px;text-align:right;font-size:13px;color:#4a6579;';
-      foot.textContent = author;
+      foot.textContent = (n.date ? n.date + '　' : '') + author;
       item.appendChild(foot);
     }
     box.appendChild(item);
