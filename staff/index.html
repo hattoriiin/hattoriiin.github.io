@@ -455,6 +455,7 @@ function injectStaffNotices(){
   if (!menu || document.getElementById('staff-notices')) return;
   var box = document.createElement('div');
   box.id = 'staff-notices';
+  box.style.cssText = 'background:#eef6f4;border:1px solid rgba(110,170,160,.45);border-radius:16px;padding:16px 14px;margin:0 0 28px 0;';
   var h = document.createElement('p');
   h.className = 'f-group';
   h.textContent = 'お知らせ';
@@ -560,7 +561,7 @@ function categorizeMenu(){
     var h = document.createElement('p');
     h.className = 'f-group menu-cat';
     h.textContent = cat[0];
-    h.style.margin = '18px 0 8px 0';
+    h.style.margin = '30px 0 10px 0'; h.style.paddingTop = '18px'; h.style.borderTop = '2px solid rgba(110,170,160,.35)';
     menu.appendChild(h);
     matched.forEach(function(b){ used.push(b); b.textContent = b.textContent.replace(/（[^）]*）\s*$/, ''); menu.appendChild(b); });
   });
