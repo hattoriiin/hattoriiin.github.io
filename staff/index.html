@@ -492,6 +492,16 @@ function injectStaffNotices(){
     + '<p class="note" id="sn-msg" style="display:none;"></p>';
   box.appendChild(form);
   menu.insertBefore(box, menu.firstChild);
+  try {
+    var savedName = localStorage.getItem('hattori-staff-name');
+    if (savedName) {
+      var nameInput = document.getElementById('sn-name');
+      nameInput.value = savedName;
+      nameInput.style.display = 'none';
+      var nameLabel = form.querySelector('label[for="sn-name"]');
+      if (nameLabel) nameLabel.style.display = 'none';
+    }
+  } catch(e) {}
   document.getElementById('sn-send').onclick = function(){
     var name = document.getElementById('sn-name').value.trim();
     var title = document.getElementById('sn-title').value.trim();
