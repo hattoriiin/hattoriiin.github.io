@@ -517,6 +517,7 @@ function injectStaffNotices(){
     var title = document.getElementById('sn-title').value.trim();
     var body = document.getElementById('sn-body').value.trim();
     var msg = document.getElementById('sn-msg');
+    if (!name) { msg.style.display='block'; msg.textContent='名前を入れてください。'; return; }
     if (!title || !body) { msg.style.display='block'; msg.textContent='見出しと本文を入れてください。'; return; }
     var btn = document.getElementById('sn-send');
     btn.disabled = true; btn.textContent = '送信中…';
