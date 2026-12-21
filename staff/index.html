@@ -579,6 +579,12 @@ function injectStaffNotices(){
 }
 
 function portalize(){
+  document.querySelectorAll('h1,h2').forEach(function(h){
+    if (h.textContent.indexOf('各種届出') >= 0) {
+      var card = h.closest('.card') || h.parentElement;
+      if (card) card.style.display = 'none';
+    }
+  });
   var menu = document.getElementById('menuCard');
   if (!menu || document.getElementById('staff-portal')) return;
   var sections = [];
